@@ -1,0 +1,18 @@
+{% extends 'card/base.html' %}
+{% load static %}
+
+{% block content %}
+<div class="card mx-auto" style="max-width: 400px; text-align:center;">
+    <img src="{% static 'card/img/profile.jpg' %}" class="card-img-top rounded-circle mt-3 mx-auto" style="width:150px;" alt="Profile Image">
+    <div class="card-body">
+        <h3 class="card-title">{{ user.name }}</h3>
+        <p class="card-text">{{ user.title }}</p>
+        <p>Email: <a href="mailto:{{ user.email }}">{{ user.email }}</a></p>
+        <p>Phone: {{ user.phone }}</p>
+        <p>
+            <a href="{{ user.linkedin }}" target="_blank">LinkedIn</a> |
+            <a href="{{ user.github }}" target="_blank">GitHub</a>
+        </p>
+    </div>
+</div>
+{% endblock %}
